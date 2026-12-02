@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}Tingu Mingu | Food made happy{% endblock %}</title><meta name="description" content="Order delicious food from Tingu Mingu restaurants."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="{{url_for('static',filename='style.css', v='20261113-hearts-fix')}}"></head><body>
+<div class="topbar">A little joy, delivered to your door <span>✦</span> Fresh food, happy mood</div>
+<header class="nav"><a class="logo" href="{{url_for('home')}}"><span class="logo-icon">t</span><span>tingu <b>mingu</b><small>FOOD & GOOD MOOD</small></span></a><form class="nav-search" action="{{url_for('home')}}"><span>⌕</span><input name="q" placeholder="Search restaurants or cuisines..." value="{{request.args.get('q','')}}"></form><nav><a href="{{url_for('home')}}">Discover</a><a href="{{url_for('my_orders')}}">My orders</a><a class="cartnav" href="{{url_for('cart')}}"><span>Cart</span><i>{{cart_count}}</i></a></nav></header>
+<main class="wrap">{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}<div class="alerts">{% for kind,msg in messages %}<div class="alert {{kind}}">{{msg}}</div>{% endfor %}</div>{% endif %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer><div class="footbrand">tingu mingu<span>♥</span></div><p>Good food brings people together. Thanks for ordering with us.</p><div class="footlinks"><a href="{{url_for('home')}}">Restaurants</a><a href="{{url_for('my_orders')}}">Track orders</a><a href="{{url_for('cart')}}">Your cart</a></div><small>© 2026 Tingu Mingu. Made with a little extra love.</small></footer><script>
+// Keep the page where it was after ADD / quantity buttons (the server redirects back to the same page).
+(function(){
+  if("scrollRestoration" in history){history.scrollRestoration="manual";}
+  var KEY="tm_scroll:"+location.pathname+location.search;
+  try{
+    var y=sessionStorage.getItem(KEY);
+    if(y!==null){sessionStorage.removeItem(KEY);window.scrollTo(0,parseInt(y,10)||0);}
+  }catch(e){}
+  document.addEventListener("submit",function(e){
+    var a=(e.target.getAttribute("action")||"");
+    if(a.indexOf("/cart/add")===0||a.indexOf("/cart/update")===0){
+      try{sessionStorage.setItem(KEY,String(window.scrollY));}catch(err){}
+    }
+  });
+})();
+</script></body></html>

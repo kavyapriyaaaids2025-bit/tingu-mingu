@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block content %}
+<div class="otpbox">
+  <div class="otpicon">✓</div>
+  <span class="eyebrow">PROJECT DEMO MODE</span>
+  <h1>Demo verification.</h1>
+  <p>This is a demonstration code for <b>{{ phone }}</b>. No SMS is sent and no Twilio account is required.</p>
+  <div class="demo-code-panel" style="margin:22px 0;padding:20px;border:1px dashed #168044;border-radius:14px;background:#eff8f1;text-align:center">
+    <small style="display:block;color:#38634a;font-weight:700;letter-spacing:.08em">YOUR DEMO OTP</small>
+    <strong style="display:block;font-size:2rem;letter-spacing:.28em;color:#123c2b;margin:8px 0">{{ demo_code }}</strong>
+    <small style="color:#38634a">Use this code below · valid for 5 minutes</small>
+  </div>
+  <form method="post">
+    <label>Enter 6-digit demo code<input name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" minlength="6" required placeholder="Enter the code above" autocomplete="one-time-code"></label>
+    <button class="btn dark wide">Verify & confirm order →</button>
+  </form>
+  <small class="muted">Demo only: this confirms the checkout flow, not ownership of the phone number. Online payments are not collected; connect a payment gateway separately before accepting real payments.</small>
+</div>
+{% endblock %}

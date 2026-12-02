@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div class="herotxt"><span class="pill">TINGU MINGU FOOD DELIVERY</span><h1>Good food.<br><em>Great mood.</em></h1><p>Discover trusted local kitchens, explore their menus and get your favourites delivered to your door.</p><a class="btn dark" href="#restaurants">Explore restaurants <b>→</b></a><div class="trust"><span>★ Highly rated kitchens</span><span>Freshly prepared</span><span>Easy ordering</span></div></div><div class="heroart hero-summary"><div class="summary-kicker">ORDER WITH EASE</div><div class="summary-number">08</div><div class="summary-title">Restaurants to explore</div><div class="summary-rule"></div><div class="summary-points"><span>01&nbsp; Browse menus</span><span>02&nbsp; Add your favourites</span><span>03&nbsp; Checkout securely</span></div></div></section>
+<section class="categories"><a href="{{url_for('home')}}">All restaurants</a><a href="{{url_for('home',category='South Indian')}}">South Indian</a><a href="{{url_for('home',category='Burgers')}}">Burgers</a><a href="{{url_for('home',category='Pizza')}}">Pizza</a><a href="{{url_for('home',category='Chinese')}}">Asian</a><a href="{{url_for('home',category='Desserts')}}">Desserts</a><a href="{{url_for('home',category='Biryani')}}">Biryani</a></section>
+<section id="restaurants" class="section"><div class="secthead"><div><span class="eyebrow">EXPLORE OUR PARTNERS</span><h2>Find your <em>favourite.</em></h2><p>Choose a restaurant to view its menu and start your order.</p></div><span class="count">{{restaurants|length}} restaurants</span></div>
+<div class="restgrid">{% for r in restaurants %}<article class="restcard {{r.color}}" data-restaurant-id="{{r.id}}">
+<div class="resttop"><span class="tag">{{r.tag}}</span><button class="favorite-btn" type="button" aria-label="Add {{r.name}} to favourites" aria-pressed="false" data-favorite-id="{{r.id}}">♡</button></div>
+<a class="restcard-link" href="{{url_for('restaurant',rid=r.id)}}"><div class="restphoto"><img src="{{url_for('static', filename='restaurants/' ~ r.photo)}}" alt="{{r.name}} food" loading="lazy"></div><div class="restinfo"><div class="rest-cuisine">{{r.cuisine}}</div><h3>{{r.name}}</h3><p>{{r.description}}</p><div class="meta"><b>★ {{r.rating}}</b><span>·</span><span>{{r.time}}</span></div><div class="meta bottommeta"><span>Delivery ₹{{r.delivery}}</span><span class="view-menu">View menu&nbsp; →</span></div></div></a>
+</article>{% endfor %}</div>
+{% if not restaurants %}<div class="empty"><h3>No restaurants found</h3><p>Try another restaurant name or cuisine.</p><a class="btn dark" href="{{url_for('home')}}">Show all restaurants</a></div>{% endif %}</section>
+<section class="promise"><div><b>Fresh ingredients</b><small>Good food starts fresh</small></div><div><b>Doorstep delivery</b><small>From our kitchen to yours</small></div><div><b>Simple ordering</b><small>A smooth checkout experience</small></div></section>
+<script>
+(function(){
+  const storageKey = 'tinguMinguFavouriteRestaurants';
+  let favourites = [];
+  try { favourites = JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch (_) { favourites = []; }
+  function paint(button) {
+    const id = String(button.dataset.favoriteId);
+    const active = favourites.includes(id);
+    button.classList.toggle('is-favorite', active);
+    button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    button.setAttribute('aria-label', (active ? 'Remove ' : 'Add ') + 'restaurant to favourites');
+    button.textContent = active ? '♥' : '♡';
+  }
+  document.querySelectorAll('.favorite-btn').forEach(button => {
+    paint(button);
+    button.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const id = String(button.dataset.favoriteId);
+      favourites = favourites.includes(id) ? favourites.filter(item => item !== id) : [...favourites, id];
+      try { localStorage.setItem(storageKey, JSON.stringify(favourites)); } catch (_) {}
+      paint(button);
+    });
+  });
+})();
+</script>
+{% endblock %}
